@@ -1,0 +1,10 @@
+[Unit]
+Description=Run monitoring script
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/tmp/monitoring.sh
+StandardOutput=append:/var/log/monitoring.log
+StandardError=append:/var/log/monitoring.log
