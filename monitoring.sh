@@ -1,6 +1,7 @@
 #!/bin/bash
 if [[ -n $(pgrep -x test.sh) ]]; then
-  http_status=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 5 https://test.com/monitoring/test/api)
+http_status=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 5 -m 10 [https://test.com/monitoring/test/api]
+(https://test.com/monitoring/test/api))
   if [[ $http_status == "000" ]]; then
     status="API is unreachable"
   elif [[ $http_status -eq 200 ]]; then
